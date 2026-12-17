@@ -533,3 +533,88 @@ function fmt(n){return Math.round(n).toLocaleString("en-IN")}
 function renderLab(){
  var k=knotById($("#labKnot").value);
  var dia=parseInt($("#labDia").value,10);
+ var base=ROPE_BASE[$("#labRope").value]*(dia*dia/100);
+ var breaking=base*k.strength/100;
+ var safe=breaking/5;
+ $("#labDiaOut").textContent=dia+" mm";
+ $("#labBase").textContent=fmt(base)+" kg";
+ $("#labKeep").textContent=k.strength+"%";
+ $("#labBreak").textContent=fmt(breaking)+" kg";
+ $("#labSafe").textContent=fmt(safe)+" kg";
+ $("#labVerdict").textContent=safe>=250?"Good for serious everyday loads, with plenty of margin.":
+   safe>=80?"Fine for camping, garden and household loads. Keep the margin honest.":
+   "Light-duty only. Choose thicker rope for anything that matters.";
+}
+var quizIndex=0,quizScore=0,quizStreak=0,quizAnswered=false,quizFinished=false;
+function renderQuiz(){
+ var item=QUIZ[quizIndex];quizAnswered=false;quizFinished=false;
+ $("#quizRound").textContent="Round "+(quizIndex+1)+" of "+QUIZ.length;
+ $("#quizScore").textContent=quizScore;
+ $("#quizStreak").textContent=quizStreak;
+ $("#quizScenario").textContent=item.q;
+ $("#quizFeed").textContent="";
+ $("#quizNext").style.display="none";
+ $("#quizNext").textContent=quizIndex===QUIZ.length-1?"See my result":"Next situation";
+ var order=item.opts.slice();
+ var rotate=quizIndex%order.length;
+ order=order.slice(rotate).concat(order.slice(0,rotate));
+ $("#quizOpts").innerHTML=order.map(function(id){
+   return '<button class="quizOpt" data-answer="'+id+'">'+knotById(id).name+'</button>';
+ }).join("");
+ $$("[data-answer]").forEach(function(b){b.addEventListener("click",function(){answerQuiz(b,item)})});
+}
+function answerQuiz(btn,item){
+ if(quizAnswered)return;quizAnswered=true;
+ var chosen=btn.getAttribute("data-answer"),correct=item.opts[0];
+ $$("[data-answer]").forEach(function(b){
+   b.disabled=true;
+   if(b.getAttribute("data-answer")===correct)b.classList.add("right");
+   else if(b===btn)b.classList.add("wrong");
+ });
+ if(chosen===correct){quizScore++;quizStreak++;$("#quizFeed").textContent="Correct. "+item.why}
+ else{quizStreak=0;$("#quizFeed").textContent="Not quite — the answer is "+knotById(correct).name+". "+item.why}
+ $("#quizScore").textContent=quizScore;$("#quizStreak").textContent=quizStreak;
+ $("#quizNext").style.display="inline-block";
+}
+function renderLog(){
+ var learned=state.learned.length;
+ $("#statLearned").textContent=learned+" / 12";
+ $("#statPracticed").textContent=state.practiced;
+ $("#learnTxt").textContent=learned+" of 12 learned";
+ $("#learnRing").style.strokeDashoffset=(314.16*(1-learned/12)).toFixed(2);
+ $("#logPracticed").textContent=state.practiced;
+ $("#logSaved").textContent=state.saved.length;
+ $("#logBest").textContent=state.quizBest+" / 8";
+}
+function renderGuides(){
+ $("#guideGrid").innerHTML=GUIDES.map(function(g,i){
+  return '<div class="card guide"><button data-guide="'+i+'" aria-expanded="false"><span>'+g.t+'</span><span class="plus">+</span></button><div class="gBody">'+g.b+'</div></div>';
+ }).join("");
+ $$("[data-guide]").forEach(function(b){b.addEventListener("click",function(){
+   var card=b.parentNode,open=card.classList.toggle("open");
+   b.setAttribute("aria-expanded",open?"true":"false");
+   b.querySelector(".plus").textContent=open?"−":"+";
+ })});
+}
+function copyText(text,msg){
+ function done(){toast(msg)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}
+ else fallback();
+ function fallback(){
+   var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+   try{document.execCommand("copy")}catch(e){}
+   document.body.removeChild(ta);done();
+ }
+}
+var coachStep=0;
+function showCoach(){
+ if(state.coachDone)return;
+ coachStep=0;renderCoach();
+ setTimeout(function(){$("#coach").classList.add("show")},650);
+}
+function renderCoach(){
+ $("#coachTitle").textContent=COACH[coachStep].t;
+ $("#coachText").textContent=COACH[coachStep].b;
+ $("#coachNext").textContent=coachStep===COACH.length-1?"Start tying":"Next";
+ $$("#coach .dots2 i").forEach(function(d,i){d.classList.toggle("on",i===coachStep)});
+}
