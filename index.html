@@ -198,3 +198,69 @@ footer .serif{color:#faf3e7;font-size:28px;margin-bottom:8px}
 </head>
 <body>
 <div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+<svg viewBox="0 0 200 200" aria-hidden="true"><path class="ropePath" d="M20 150 C60 40 140 40 160 95 C175 140 110 170 78 132 C48 96 92 55 132 78 C165 97 150 150 180 160"/><path class="ropePath2" d="M20 60 C70 160 150 165 168 110 C182 66 118 38 84 74 C52 108 96 150 138 128"/></svg>
+<h1 id="introTitle">KnotKit</h1>
+<p>Twelve knots worth knowing</p>
+<div id="introBar"><i></i></div>
+<small>Tap anywhere to skip</small>
+</div>
+
+<header><div class="wrap nav">
+<a class="logo" href="#top"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M20 150 C60 40 140 40 160 95 C175 140 110 170 78 132 C48 96 92 55 132 78 C165 97 150 150 180 160" fill="none" stroke="#b4502a" stroke-width="16" stroke-linecap="round"/></svg>KnotKit</a>
+<nav><a href="#finder">Finder</a><a href="#knots">The Twelve</a><a href="#lab">Strength Lab</a><a href="#quiz">Quiz</a><a href="#guides">Guides</a></nav>
+</div></header>
+
+<div class="hero" id="top">
+<img class="heroImg" src="knotkit-hero.webp" alt="Coiled manila rope and a tied knot on a teak boat deck at golden hour" onerror="this.style.display='none'">
+<div class="heroShade"></div>
+<div class="wrap"><div class="heroIn">
+<div class="kicker">The rope loft</div>
+<h1>One rope.<br><em>Twelve knots.</em><br>Every job covered.</h1>
+<p>Tying a load, hanging a tarp, joining two ropes, stopping a frayed end — almost every rope job in life is one of twelve knots. Learn them properly, one animated step at a time.</p>
+<div class="heroBtns"><a href="#finder"><button class="btn">Find my knot</button></a><a href="#knots"><button class="btn ghost">Browse the twelve</button></a></div>
+</div></div>
+<div class="wrap"><div class="stats">
+<div class="stat"><b>12</b><span>Essential knots</span></div>
+<div class="stat"><b>4</b><span>Families</span></div>
+<div class="stat"><b id="statLearned">0 / 12</b><span>You have learned</span></div>
+<div class="stat"><b id="statPracticed">0</b><span>Times practiced</span></div>
+</div></div>
+</div>
+
+<main class="wrap">
+<section id="finder" class="reveal">
+<div class="plate"><span class="plateNo">PLATE 01</span><h2>Which knot do I need?</h2></div>
+<p class="lede">Two plain questions. No jargon. KnotKit picks the right knot for the job in front of you and shows you how to tie it.</p>
+<div class="card finder">
+<div class="finderDots"><i id="fd1" class="on"></i><i id="fd2"></i></div>
+<div id="finderBody"></div>
+<div id="finderResult"></div>
+</div>
+</section>
+
+<section id="knots" class="reveal">
+<div class="plate"><span class="plateNo">PLATE 02</span><h2>The twelve</h2></div>
+<p class="lede">Four families: <b>loops</b> make a fixed eye, <b>hitches</b> grip a post or ring, <b>bends</b> join two ropes, <b>stoppers</b> fatten an end. The bar shows roughly how much of the rope's strength the knot keeps. Tap a knot to tie it step by step.</p>
+<div class="tools" id="filterRow">
+<button class="chip on" data-f="All">All twelve</button>
+<button class="chip" data-f="Loop">Loops</button>
+<button class="chip" data-f="Hitch">Hitches</button>
+<button class="chip" data-f="Bend">Bends</button>
+<button class="chip" data-f="Stopper">Stoppers</button>
+<button class="chip" data-f="Adjustable">Adjustable</button>
+<input class="search" id="search" type="search" placeholder="Search a knot or a job..." aria-label="Search knots">
+</div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="lab" class="reveal">
+<div class="plate"><span class="plateNo">PLATE 03</span><h2>Strength lab</h2></div>
+<p class="lede">Every knot weakens a rope a little. Pick a knot, rope and thickness to see roughly how much strength remains — and the sensible working load with a safety margin.</p>
+<div class="card lab">
+<div class="labForm">
+<label class="f" for="labKnot">Knot</label>
+<select id="labKnot"></select>
+<label class="f" for="labRope">Rope material</label>
+<select id="labRope">
+<option value="polyester">Polyester — strong, low stretch</option>
+<option value="nylon">Nylon — strong, stretchy</option>
