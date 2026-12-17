@@ -1,0 +1,14 @@
+KnotKit publish manifest
+index.html 56152 bytes, 717 lines
+README.md 3670 bytes
+knotkit-hero.webp 116640 bytes
+knotkit-flatlay.webp 102540 bytes
+qa-test.js 8400 bytes
+favicon.svg 378 bytes
+404.html 437 bytes
+robots.txt 23 bytes
+sitemap.xml 181 bytes
+CHANGELOG.md 367 bytes
+.nojekyll, LICENSE
+QA: 92/92 jsdom assertions, node --check OK, zero uncaught JS errors
+index.html sha256 0b8d05554d2f76f3cde890de97ebab6fbe1504e2d609eb49877c963a1a51f862
