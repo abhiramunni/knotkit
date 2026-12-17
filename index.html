@@ -387,3 +387,34 @@ var FINDER=[
 {t:"Strong clip-in loop",s:"Easy to inspect at a glance",id:"figure-eight-loop"},
 {t:"Loop in the middle",s:"Loaded from either direction",id:"alpine-butterfly"}]},
 {job:"hitch",title:"Grip a post or ring",sub:"Attach rope to something solid",q:"What are you tying to?",opts:[
+{t:"A post, quickly",s:"Temporary tie or start of a lashing",id:"clove-hitch"},
+{t:"A ring under load",s:"Needs to stay put and stay calm",id:"round-turn"},
+{t:"A stake with a tarp line",s:"Tension will need adjusting",id:"taut-line"}]},
+{job:"join",title:"Join two ropes",sub:"Make one long rope from two",q:"What are the ropes like?",opts:[
+{t:"Different thicknesses",s:"Quick join, easy to check",id:"sheet-bend"},
+{t:"Similar size, maximum grip",s:"Untying later is not important",id:"double-fishermans"},
+{t:"Strong, but must untie later",s:"Even after a heavy load",id:"zeppelin"}]},
+{job:"stop",title:"Stop the end",sub:"Stop rope pulling through a hole",q:"How much bulk do you need?",opts:[
+{t:"A reliable everyday stopper",s:"Simple and kind to the rope",id:"figure-eight-stopper"},
+{t:"Extra bulk",s:"The hole is generous",id:"stevedore"},
+{t:"A loop that also stops",s:"Fixed eye at the end",id:"bowline"}]},
+{job:"adjust",title:"Adjust the tension",sub:"Slide it, then let it grip",q:"What are you tensioning?",opts:[
+{t:"Tent or tarp guy line",s:"Fine adjustment, then grip",id:"taut-line"},
+{t:"A load on a vehicle",s:"Needs pulley-like pulling power",id:"truckers"},
+{t:"A line around a post",s:"Adjustable and secure",id:"taut-line"}]}
+];
+var QUIZ=[
+{q:"Your tarp guy line keeps sagging. Which knot lets you slide the tension up and then grips?",opts:["taut-line","clove-hitch","sheet-bend","stevedore"],why:"The taut-line hitch slides when pushed and grips under load — made for guy lines."},
+{q:"You must join a thick rope to a thinner one, quickly. Best choice?",opts:["sheet-bend","bowline","clove-hitch","figure-eight-stopper"],why:"The sheet bend is designed for ropes of different thickness."},
+{q:"A rope end keeps slipping through a pulley. What do you tie?",opts:["figure-eight-stopper","alpine-butterfly","zeppelin","truckers"],why:"A stopper knot fattens the end so it cannot pull through."},
+{q:"Tying a boat to a mooring ring that is already pulling hard. Best knot?",opts:["round-turn","taut-line","sheet-bend","stevedore"],why:"The round turn takes the strain while you finish with two half hitches."},
+{q:"You need a loop in the middle of a rope, loaded from both directions.",opts:["alpine-butterfly","bowline","clove-hitch","double-fishermans"],why:"The alpine butterfly is the classic mid-line loop."},
+{q:"A load on the roof rack needs serious downward tension from one rope.",opts:["truckers","figure-eight-loop","sheet-bend","clove-hitch"],why:"The trucker's hitch works like a simple pulley, multiplying your pull."},
+{q:"Two similar cords must join as strongly as possible; untying is not a concern.",opts:["double-fishermans","sheet-bend","taut-line","bowline"],why:"The double fisherman's bend jams tight and holds superbly."},
+{q:"A strong join that must still untie easily after a heavy load?",opts:["zeppelin","double-fishermans","clove-hitch","stevedore"],why:"The zeppelin bend is strong yet releases cleanly."}
+];
+var GUIDES=[
+{t:"Dress it, then set it",b:"Tying is only half the job. Dressing means arranging every strand neatly with no crossings, then setting means pulling each part snug in turn. A dressed knot is stronger and far easier to inspect."},
+{t:"The hand-span tail rule",b:"Leave a tail about one hand-span (roughly 10 cm) beyond most knots. Short tails creep, and creeping tails are how good knots quietly become no knot at all."},
+{t:"Wet rope, weaker rope",b:"Natural fibre rope loses strength when wet and can shrink as it dries. Synthetic rope keeps most of its strength wet, but sunlight slowly damages all rope — store it coiled, dry and out of the sun."},
+{t:"Why knots weaken rope",b:"A knot forces rope into tight bends. The outside of the bend carries more load than the inside, so the rope breaks at the knot first. Gentle, bulky knots keep more strength than tight, pinching ones."},
