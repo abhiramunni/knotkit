@@ -470,3 +470,66 @@ function renderGrid(){
   +'<button class="iconBtn'+(saved?" saved":"")+'" data-save="'+k.id+'" aria-label="'+(saved?"Remove":"Save")+' '+k.name+'">'+(saved?"−":"+")+'</button></div>'
   +'</article>';
  }).join("");
+ $$("[data-open]").forEach(function(b){b.addEventListener("click",function(){openKnot(b.getAttribute("data-open"))})});
+ $$("[data-save]").forEach(function(b){b.addEventListener("click",function(){
+   var id=b.getAttribute("data-save");var now=toggle(state.saved,id);save();renderGrid();renderLog();
+   toast(now?knotById(id).name+" saved for later.":knotById(id).name+" removed from saved.");
+ })});
+}
+function renderFinderStep1(){
+ $("#fd1").classList.add("on");$("#fd2").classList.remove("on");
+ $("#finderResult").className="";$("#finderResult").innerHTML="";
+ $("#finderBody").innerHTML='<div class="finderQ">What is the job?</div><p class="finderHint">Pick the closest one. Plain words, no jargon.</p><div class="opts">'
+ +FINDER.map(function(f,i){return '<button class="opt" data-job="'+i+'"><b>'+f.title+'</b><span>'+f.sub+'</span></button>'}).join("")
+ +'</div>';
+ $$("[data-job]").forEach(function(b){b.addEventListener("click",function(){renderFinderStep2(parseInt(b.getAttribute("data-job"),10))})});
+}
+function renderFinderStep2(i){
+ var f=FINDER[i];
+ $("#fd1").classList.add("on");$("#fd2").classList.add("on");
+ $("#finderBody").innerHTML='<div class="finderQ">'+f.q+'</div><p class="finderHint">One more tap and KnotKit names your knot.</p><div class="opts">'
+ +f.opts.map(function(o,j){return '<button class="opt" data-opt="'+j+'"><b>'+o.t+'</b><span>'+o.s+'</span></button>'}).join("")
+ +'</div><p style="margin-top:16px"><button class="chip" id="finderBack">Back to jobs</button></p>';
+ $("#finderBack").addEventListener("click",renderFinderStep1);
+ $$("[data-opt]").forEach(function(b){b.addEventListener("click",function(){
+   var k=knotById(f.opts[parseInt(b.getAttribute("data-opt"),10)].id);
+   var r=$("#finderResult");
+   r.className="show";
+   r.innerHTML='<div class="kicker">Your knot</div><h3>'+k.name+'</h3><p>'+k.use+'</p>'
+   +'<p style="margin-top:10px">Keeps about <b>'+k.strength+'%</b> of rope strength · Difficulty '+k.difficulty+' of 3</p>'
+   +'<div class="drawerBtns"><button class="btn small" id="finderOpen">Tie it step by step</button><button class="btn ghost small" id="finderAgain">Start again</button></div>';
+   $("#finderOpen").addEventListener("click",function(){openKnot(k.id)});
+   $("#finderAgain").addEventListener("click",renderFinderStep1);
+ })});
+}
+var currentKnot=null,currentStep=0;
+function openKnot(id){
+ currentKnot=knotById(id);currentStep=0;
+ $("#drawerFam").textContent=currentKnot.family+(currentKnot.adjustable?" · Adjustable":"")+" · keeps about "+currentKnot.strength+"% strength";
+ $("#drawerName").textContent=currentKnot.name;
+ $("#drawerUse").textContent=currentKnot.use;
+ $("#drawerTip").innerHTML="<b>Memory hook:</b> "+currentKnot.tip;
+ $("#drawerWarn").innerHTML="<b>Watch out:</b> "+currentKnot.warn;
+ renderStep();renderDrawerBtns();
+ $("#scrim").classList.add("show");$("#drawer").classList.add("show");
+}
+function closeDrawer(){$("#scrim").classList.remove("show");$("#drawer").classList.remove("show")}
+function renderStep(){
+ if(!currentKnot)return;
+ $("#drawerStage").innerHTML=diagram(currentKnot,currentStep);
+ $("#stepNo").textContent="Step "+(currentStep+1)+" of "+currentKnot.steps.length;
+ $("#stepText").textContent=currentKnot.steps[currentStep];
+ $("#stepPrev").disabled=currentStep===0;
+ $("#stepPrev").style.opacity=currentStep===0?".45":"1";
+ $("#stepNext").textContent=currentStep===currentKnot.steps.length-1?"Finish":"Next step";
+ $("#stepDots").innerHTML=currentKnot.steps.map(function(_,i){return '<i class="'+(i<=currentStep?"on":"")+'"></i>'}).join("");
+}
+function renderDrawerBtns(){
+ if(!currentKnot)return;
+ $("#learnBtn").textContent=has(state.learned,currentKnot.id)?"Learned (tap to undo)":"Mark learned";
+ $("#saveBtn").textContent=has(state.saved,currentKnot.id)?"Saved (tap to remove)":"Save knot";
+}
+function fmt(n){return Math.round(n).toLocaleString("en-IN")}
+function renderLab(){
+ var k=knotById($("#labKnot").value);
+ var dia=parseInt($("#labDia").value,10);
