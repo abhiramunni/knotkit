@@ -418,3 +418,55 @@ var GUIDES=[
 {t:"The hand-span tail rule",b:"Leave a tail about one hand-span (roughly 10 cm) beyond most knots. Short tails creep, and creeping tails are how good knots quietly become no knot at all."},
 {t:"Wet rope, weaker rope",b:"Natural fibre rope loses strength when wet and can shrink as it dries. Synthetic rope keeps most of its strength wet, but sunlight slowly damages all rope — store it coiled, dry and out of the sun."},
 {t:"Why knots weaken rope",b:"A knot forces rope into tight bends. The outside of the bend carries more load than the inside, so the rope breaks at the knot first. Gentle, bulky knots keep more strength than tight, pinching ones."},
+{t:"Coil it like you mean it",b:"Coil rope in neat loops over your hand, alternating a slight twist each loop to cancel kinks. A well-coiled rope uncoils without tangles — and tangles are where bad knots are born."},
+{t:"When not to trust a knot",b:"Climbing, rescue, towing and lifting people demand rated equipment, backup systems and trained checks. Learn the knots here for everyday mastery; get qualified instruction before any life-safety use."}
+];
+var COACH=[
+{t:"Start with the job",b:"Answer two plain questions in the finder and KnotKit picks the right knot for what is in front of you."},
+{t:"Tie it step by step",b:"Tap any knot in the twelve to open its steps. Practise with a real piece of cord in your hands."},
+{t:"Check the strength",b:"The strength lab shows how much a knot weakens your rope — and the sensible working load."}
+];
+var ROPE_BASE={polyester:2400,nylon:2200,polypropylene:1600,manila:900};
+</script>
+<script>
+"use strict";
+var KEY="knotkit-v1";
+var state={learned:[],saved:[],practiced:0,quizBest:0,seen:false,coachDone:false};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in state){if(p[k]!==undefined)state[k]=p[k]}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function knotById(id){for(var i=0;i<KNOTS.length;i++){if(KNOTS[i].id===id)return KNOTS[i]}return KNOTS[0]}
+function has(list,id){return list.indexOf(id)>=0}
+function toggle(list,id){var i=list.indexOf(id);if(i>=0)list.splice(i,1);else list.push(id);return i<0}
+var toastTimer=null;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+function diagram(knot,step){
+ var dash=step===undefined?0:(step+1)*90;
+ return '<svg viewBox="0 0 240 110" role="img" aria-label="'+knot.name+' rope diagram">'
+ +'<path d="'+knot.path+'" fill="none" stroke="#d9b77c" stroke-width="15" stroke-linecap="round" opacity=".45"/>'
+ +'<path d="'+knot.path+'" fill="none" stroke="#a9712f" stroke-width="7" stroke-linecap="round" stroke-dasharray="7 5"/>'
+ +(step===undefined?'':'<circle cx="'+(35+step*55)+'" cy="55" r="15" fill="#b4502a" opacity=".9"/><text x="'+(35+step*55)+'" y="60" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">'+(step+1)+'</text>')
+ +'</svg>';
+}
+function difficultyDots(n){var h="";for(var i=1;i<=3;i++){h+='<i class="'+(i<=n?"on":"")+'"></i>'}return h}
+var activeFilter="All";
+function renderGrid(){
+ var q=($("#search").value||"").toLowerCase().trim();
+ var list=KNOTS.filter(function(k){
+  var famOk=activeFilter==="All"||k.family===activeFilter||(activeFilter==="Adjustable"&&k.adjustable);
+  var qOk=!q||(k.name+" "+k.family+" "+k.use+" "+k.keywords).toLowerCase().indexOf(q)>=0;
+  return famOk&&qOk;
+ });
+ if(!list.length){$("#grid").innerHTML='<div class="card empty">No knot matches that search. Try a job word like tarp, join, loop or post.</div>';return}
+ $("#grid").innerHTML=list.map(function(k){
+  var learned=has(state.learned,k.id),saved=has(state.saved,k.id);
+  return '<article class="card knot'+(learned?" isLearned":"")+'" data-knot="'+k.id+'">'
+  +'<span class="learnedTag">LEARNED</span>'
+  +'<div class="fam">'+k.family+(k.adjustable?" · Adjustable":"")+'</div>'
+  +'<h3>'+k.name+'</h3><div class="diagram">'+diagram(k)+'</div>'
+  +'<p class="use">'+k.use+'</p>'
+  +'<div class="metaRow"><span>Keeps about '+k.strength+'% strength</span><span class="dots" aria-label="Difficulty '+k.difficulty+' of 3">'+difficultyDots(k.difficulty)+'</span></div>'
+  +'<div class="meter"><i style="width:'+k.strength+'%"></i></div>'
+  +'<div class="knotBtns"><button class="btn small" data-open="'+k.id+'">Tie it step by step</button>'
+  +'<button class="iconBtn'+(saved?" saved":"")+'" data-save="'+k.id+'" aria-label="'+(saved?"Remove":"Save")+' '+k.name+'">'+(saved?"−":"+")+'</button></div>'
+  +'</article>';
+ }).join("");
