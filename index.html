@@ -327,3 +327,46 @@ footer .serif{color:#faf3e7;font-size:28px;margin-bottom:8px}
 <p class="lede">The small habits that separate a knot that holds from a knot that only looks right.</p>
 <div class="guides" id="guideGrid"></div>
 </section>
+</main>
+
+<footer><div class="wrap">
+<div class="serif">KnotKit</div>
+<p>Twelve knots worth knowing — loops, hitches, bends and stoppers, learned one calm step at a time.</p>
+<p style="margin-top:14px">Safety first: for climbing, rescue, towing or lifting people, use certified equipment and qualified instruction. KnotKit is a learning companion, not a safety certification.</p>
+</div></footer>
+
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Knot tying steps">
+<button class="close" id="drawerClose" aria-label="Close knot steps">×</button>
+<div class="kicker" id="drawerFam">Loop</div>
+<h2 id="drawerName">Bowline</h2>
+<p id="drawerUse" style="color:var(--ink2)"></p>
+<div class="stage" id="drawerStage"></div>
+<div class="stepBox">
+<div class="stepNo" id="stepNo">Step 1 of 4</div>
+<p id="stepText"></p>
+<div class="stepBtns"><button class="btn dark small" id="stepPrev">Back</button><button class="btn small" id="stepNext">Next step</button></div>
+<div class="stepDots" id="stepDots"></div>
+</div>
+<div class="tip" id="drawerTip"></div>
+<div class="warn" id="drawerWarn"></div>
+<div class="drawerBtns">
+<button class="btn small" id="learnBtn">Mark learned</button>
+<button class="btn dark small" id="practiceBtn">I practiced this</button>
+<button class="btn dark small" id="saveBtn">Save knot</button>
+</div>
+</aside>
+
+<div id="coach" role="dialog" aria-label="KnotKit quick tour">
+<h3 id="coachTitle">Start with the job</h3>
+<p id="coachText">Answer two plain questions in the finder and KnotKit picks the right knot for what is in front of you.</p>
+<div class="coachRow"><div class="dots2"><i class="on"></i><i></i><i></i></div><button id="coachSkip">Skip</button><button class="btn small" id="coachNext">Next</button></div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var KNOTS=[
+{id:"bowline",name:"Bowline",family:"Loop",strength:65,difficulty:2,use:"A fixed loop that does not slip or jam, yet unties after a heavy load. The rescue and boating classic.",keywords:"rescue loop eye boat fixed non slip",steps:["Make a small loop in the standing rope, leaving enough tail for the big loop you want.","Pass the working end up through the small loop from underneath.","Take the working end around behind the standing rope.","Bring it back down through the small loop, then hold the big loop and pull the standing rope to tighten."],tip:"Remember the story: the rabbit comes out of the hole, runs around the tree, and goes back down the hole.",warn:"Leave a tail at least as long as your hand. A short tail can work loose when the loop is shaken.",path:"M12 78 C55 78 58 30 92 30 C126 30 128 78 164 78 C190 78 205 62 228 62"},
+{id:"figure-eight-loop",name:"Figure-Eight Loop",family:"Loop",strength:75,difficulty:1,use:"A strong, easy-to-check loop for clipping in and general load work. If it looks wrong, it is wrong.",keywords:"climbing loop strong clip check follow through",steps:["Double the rope back on itself to form a bight.","Make a loop with the doubled rope.","Pass the doubled end behind the standing part.","Bring it down through the first loop and dress both strands neatly side by side."],tip:"Dress it slowly: parallel strands, no crossings, and a tail about one hand-span long.",warn:"For life-safety climbing, learn the follow-through version from a qualified instructor and always partner-check.",path:"M14 82 C58 82 62 24 96 24 C132 24 128 82 164 82 C192 82 208 66 228 66"},
