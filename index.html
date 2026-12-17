@@ -264,3 +264,66 @@ footer .serif{color:#faf3e7;font-size:28px;margin-bottom:8px}
 <select id="labRope">
 <option value="polyester">Polyester — strong, low stretch</option>
 <option value="nylon">Nylon — strong, stretchy</option>
+<option value="polypropylene">Polypropylene — light, floats</option>
+<option value="manila">Manila — natural fibre</option>
+</select>
+<label class="f" for="labDia">Rope thickness: <span id="labDiaOut">10 mm</span></label>
+<input id="labDia" type="range" min="4" max="16" step="1" value="10">
+<div class="rangeRow"><span>4 mm cord</span><span>16 mm rope</span></div>
+<p class="note">Plain words: thickness matters a lot. Double the thickness and a rope is roughly four times as strong, because there is four times as much material in the cross-section.</p>
+</div>
+<div class="labOut">
+<div class="kicker">Estimated safe working load</div>
+<div class="bigNum" id="labSafe">312 kg</div>
+<div class="row"><span>Rope strength before the knot</span><b id="labBase">2,400 kg</b></div>
+<div class="row"><span>Strength kept by this knot</span><b id="labKeep">65%</b></div>
+<div class="row"><span>Estimated breaking point</span><b id="labBreak">1,560 kg</b></div>
+<div class="row"><span>Safety margin used</span><b>5 to 1</b></div>
+<p class="note" id="labVerdict">Good for serious everyday loads, with plenty of margin.</p>
+<p class="note">Estimates only. Age, sun, abrasion and a badly dressed knot all reduce strength. Never use these numbers for climbing, lifting people, or towing safety decisions — use rated equipment and trained instruction.</p>
+</div>
+</div>
+</section>
+
+<section id="quiz" class="reveal">
+<div class="plate"><span class="plateNo">PLATE 04</span><h2>Practice bench</h2></div>
+<p class="lede">Real situations, one right knot. Answer, read why, and build the instinct before the rope is in your hands.</p>
+<div class="split">
+<div class="card quiz">
+<div class="metaRow"><span id="quizRound">Round 1 of 8</span><span>Score <b id="quizScore">0</b> · Streak <b id="quizStreak">0</b></span></div>
+<div class="quizScenario" id="quizScenario"></div>
+<div class="quizOpts" id="quizOpts"></div>
+<div id="quizFeed" aria-live="polite"></div>
+<button class="btn dark small" id="quizNext" style="display:none">Next situation</button>
+</div>
+<div class="card log">
+<div class="ringWrap">
+<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8a33d"/><stop offset="1" stop-color="#b4502a"/></linearGradient></defs><circle class="bgc" cx="60" cy="60" r="50"/><circle class="fgc" id="learnRing" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg>
+<div><div class="ringTxt" id="learnTxt">0 of 12 learned</div><p class="note">Open a knot, tie it slowly with a real piece of cord, then mark it learned. Three calm repetitions beat one rushed hour.</p></div>
+</div>
+<div class="logRow"><span>Times practiced</span><b id="logPracticed">0</b></div>
+<div class="logRow"><span>Saved for later</span><b id="logSaved">0</b></div>
+<div class="logRow"><span>Best quiz score</span><b id="logBest">0 / 8</b></div>
+<div class="drawerBtns">
+<button class="btn small" id="copyBtn">Copy my progress</button>
+<button class="btn dark small" id="eraseBtn">Start fresh</button>
+</div>
+<p class="note">Progress lives only in this browser. No account, no server, nothing leaves your phone.</p>
+</div>
+</div>
+</section>
+
+<div class="band reveal">
+<img class="flatImg" src="knotkit-flatlay.webp" alt="Practice knots, a notebook and a brass carabiner laid out on linen" onerror="this.style.display='none'">
+<div class="bandTxt">
+<div class="kicker">The practice table</div>
+<h2>Learn with your hands, not your eyes.</h2>
+<p>Keep one metre of soft cord near your chair. Tie one knot while the kettle boils, untie it, and tie it again tomorrow. In two weeks your fingers will know all twelve.</p>
+</div>
+</div>
+
+<section id="guides" class="reveal">
+<div class="plate"><span class="plateNo">PLATE 05</span><h2>Plain-language guides</h2></div>
+<p class="lede">The small habits that separate a knot that holds from a knot that only looks right.</p>
+<div class="guides" id="guideGrid"></div>
+</section>
